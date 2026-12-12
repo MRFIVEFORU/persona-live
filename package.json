@@ -1,0 +1,31 @@
+{
+  "name": "persona-live",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "DSH plugin: read the persona section from disk on every assemble, so editing the file takes effect next turn without restarting or opening a new session",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "meta": {
+    "title": "人格段现读（DSH 侧）",
+    "description": "在 system-prompt/assemble 上把指定人格段换成读盘：改包免重启、免开新会话。读失败保留上一份好文本，不让哪一轮炸掉。"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,18 @@
+# 本 bundle 不需要自己的 patch 层：它只注册一个 `system-prompt/assemble` 监听器（见 index.js）。
+#
+# 装载方式（手动两步）：
+#   1) 建 junction（Windows 示例；或直接 npm i / file: 依赖）：
+#        New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\profiles\web\node_modules\persona-live" -Target "<你的 persona-live 目录>"
+#   2) 在 profile 的 cordis.patch.yml 末尾加：
+#        - insert:
+#            - id: persona-live
+#              name: persona-live
+#              config:
+#                file: 'D:\your-workspace\persona.md'
+#                requirePrefix: '【你的包的第一行标记】'   # 强烈建议设，挡住"改错段"
+#                minBytes: 6000                          # 强烈建议设，挡住"拷了一半"
+#   3) 重启宿主才生效（插件在启动时装载，不热加载）。
+#
+# 回滚：删掉 patch 里那一节 + 删 junction（Remove-Item，不带 -Recurse）；
+#       或把 config.enabled 置 false（一个字不改）。
+[]
